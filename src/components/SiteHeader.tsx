@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import logoDelongWhite from "@/assets/logo-delong-white.png";
 import { scrollToTop } from "@/hooks/use-gsap-animations";
+import { scrollToElement } from "@/hooks/use-lenis";
 import { useTransitionNavigate } from "@/components/PageTransition";
 
 // Animation easing
@@ -99,7 +100,7 @@ const SiteHeader = () => {
 
   // Scroll to footer
   const scrollToContact = () => {
-    document.getElementById("footer")?.scrollIntoView({ behavior: "smooth" });
+    scrollToElement("#footer");
     setIsMenuOpen(false);
   };
 

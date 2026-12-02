@@ -24,7 +24,20 @@ const defaultConfig: SiteConfig = {
   about_image_2: '/projects/galleries/iratrail/DELONG00025.jpg',
   instagram_url: 'https://www.instagram.com/cesardelong/',
   contact_email: 'contato@cesardelong.com',
-  whatsapp_number: '5542999999999'
+  whatsapp_number: '+55 42 99927-7578'
+};
+
+/**
+ * Normaliza um número de telefone para o formato aceito pelo wa.me (apenas dígitos com DDI).
+ */
+export const formatWhatsAppUrl = (phone: string): string => {
+  const trimmed = (phone || '').trim();
+  const digits = trimmed.replace(/\D/g, '');
+  if (!digits) return 'https://wa.me/5542999277578';
+  const normalized = !trimmed.startsWith('+') && (digits.length === 10 || digits.length === 11)
+    ? `55${digits}`
+    : digits;
+  return `https://wa.me/${normalized}`;
 };
 
 let configCache: SiteConfig | null = null;

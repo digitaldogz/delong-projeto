@@ -10,6 +10,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { CaseLink, useTransitionNavigate } from "@/components/PageTransition";
 import { getServices, ServiceItem } from "@/data/services";
+import { scrollToElement } from "@/hooks/use-lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,7 +100,7 @@ const ServicesPage = () => {
                 Trabalhamos com marcas grandes e pequenas, locais e globais, em uma ampla gama de serviços criativos.
               </p>
               <button
-                onClick={() => document.getElementById('footer')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => scrollToElement("#footer")}
                 className="hero-cta inline-flex items-center justify-center bg-foreground text-background px-8 py-4 text-xs font-medium tracking-widest uppercase hover:bg-foreground/90 transition-all w-fit cursor-pointer"
               >
                 [ Trabalhe Conosco ]

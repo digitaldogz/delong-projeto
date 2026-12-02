@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
 import { getServiceBySlug, ServiceItem } from "@/data/services";
 import VideoPlayer from "@/components/VideoPlayer";
+import { useSiteConfig, formatWhatsAppUrl } from "@/hooks/useSiteConfig";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +15,7 @@ const ServiceDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const [service, setService] = useState<ServiceItem | null>(null);
   const [loading, setLoading] = useState(true);
+  const { config } = useSiteConfig();
 
   const heroRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLElement>(null);
@@ -169,7 +171,7 @@ const ServiceDetail = () => {
                 </p>
                 
                 <a 
-                  href="https://wa.me/5500000000000" 
+                  href={formatWhatsAppUrl(config.whatsapp_number)} 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center bg-foreground text-background px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-foreground/90 transition-all w-fit mt-8"
